@@ -1,0 +1,17 @@
+[package]
+name = "composable-sql"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+arrow-array = "60"
+arrow-cast = "60"
+arrow-flight = { version = "60", features = ["flight-sql"] }
+arrow-schema = "60"
+clap = { version = "4", features = ["derive"] }
+comfy-table = "8"
+futures = "0.3"
+reedline = "0.53"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+tonic = { version = "0.14", features = ["transport", "tls-ring", "tls-native-roots"] }
