@@ -2,6 +2,20 @@
 name = "composable-sql"
 version = "0.1.0"
 edition = "2024"
+default-run = "composable-sql"
+autobins = false
+
+[features]
+server = ["dep:datafusion", "dep:getrandom", "dep:prost", "dep:tokio-stream", "tokio/net", "tokio/signal"]
+
+[[bin]]
+name = "composable-sql"
+path = "src/client/main.rs"
+
+[[bin]]
+name = "composable-sql-server"
+path = "src/server/main.rs"
+required-features = ["server"]
 
 [dependencies]
 anyhow = "1"
@@ -11,7 +25,11 @@ arrow-flight = { version = "60", features = ["flight-sql"] }
 arrow-schema = "60"
 clap = { version = "4", features = ["derive"] }
 comfy-table = "8"
+datafusion = { version = "56", default-features = false, features = ["sql"], optional = true }
 futures = "0.3"
+getrandom = { version = "0.4", optional = true }
+prost = { version = "0.14", optional = true }
 reedline = "0.53"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+tokio-stream = { version = "0.1", features = ["net"], optional = true }
 tonic = { version = "0.14", features = ["transport", "tls-ring", "tls-native-roots"] }
